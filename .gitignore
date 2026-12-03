@@ -1,0 +1,40 @@
+# Compiled UnrealScript packages and generated textures
+*.u
+HXController/Textures/*.pcx
+
+# Compiled native binaries and build intermediates
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.obj
+*.res
+*.pch
+*.exp
+*.lib
+!HXLauncher/games/**/*.lib
+*.log
+*.ini
+HXLauncher/Release/
+HXLauncher/Debug/
+HXLauncher/_work/
+HXLauncher/tests/Release/
+HXLauncher/src/version_generated.h
+
+# Downloaded / third-party binaries (never commit)
+HXLauncher/external/SDL3/
+steamlink/redist/
+HX-0.9.89.4.zip
+downloads/
+
+# Release staging and zips
+dist/build/
+*.zip
+
+# Python / editor / OS junk
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+Thumbs.db
+.DS_Store

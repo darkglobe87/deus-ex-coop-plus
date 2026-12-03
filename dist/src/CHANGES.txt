@@ -1,0 +1,62 @@
+Deus Ex Co-op Plus changes
+==========================
+
+Launcher & Rendering (new)
+- Replaced stock HX.exe with modernized HXLauncher (original backed up to HX_orig.exe):
+  - Direct3D 11 renderer compatibility (automatically enforces Precache=False for D3D11).
+  - Widescreen Auto-FOV, borderless fullscreen, GUI scaling, Raw Input, and
+    high-resolution waitable-timer FPS pacing.
+  - Local game-directory data storage by default (-userdocs opt-in).
+  - New flags: -configonly, -skipdialog, -controller, -nocontroller.
+- Added menu option 4 ("Video, Renderer & Controller settings") and CLI `config`
+  command to HXCoop.exe, plus automatic dialog skip on host/join/continue.
+
+Optional Controller Support (new)
+- Added 100% optional, client-only HXController.u (never in ServerPackages; disabled
+  by default so keyboard+mouse players are completely unaffected).
+- Full gamepad support via SDL3 across all HX co-op menus and HUD:
+  - Weapon/Augmentation/Belt-assign radial wheels (with multiplayer belt & aug sync).
+  - All HX Persona & MedBot screens (including HXFix inventory/ammo/weapon-mod sync).
+  - HX Keypads, RepairBots, Conversations (with widescreen subtitle fix), Network
+    Terminals, Security Cameras (analog stick pan + trigger zoom), On-Screen Keyboard,
+    and Settings -> Controller screen.
+- Updated HXFixGameInfo to permit optional client-side HXRootWindow / HXConsole
+  subclasses in co-op sessions so mixed KB+M and controller players can play together
+  without triggering Ion Storm's exact-class disconnect check.
+
+---
+
+Upstream HXFix changes on top of HX 0.9.89.4 (by cranebeaker & contributors)
+============================================================================
+
+Saving
+- Co-op save and continue: autosave on every map change, CoopSave for the host,
+  Continue restores story flags, goals, notes, keys and each player's items, augs,
+  skills, credits and health by name.
+
+Story and missions
+- Ending: the final conversation starts (everyone was stuck letterboxed), ending
+  explosions work, cutscenes play for every player, not just the host.
+- Mission fixes: M02 Tenderloin counts kills correctly, M05 escape gear, M09 ship
+  explosions at normal rate, M10 chateau ambush fires once, M15 goals, M03/M04 flags.
+- Conversations: only the player talking picks replies; a player killed mid-talk
+  no longer breaks the NPC; forced conversations and datalinks queue up instead
+  of cancelling each other; everyone gets story subtitles.
+- Notes (door codes etc.) survive map changes and reach late joiners.
+
+Players
+- Map change: no more client crash on travel, dead players respawn with their gear,
+  duplicate names no longer swap inventories.
+- Microfibral Muscle aug works, Use Cell button works for joined players.
+- Gibbed players leave a lootable body; respawn item farming removed.
+- No crash on quitting while the inventory screen is open after the host left.
+
+Devices and weapons
+- Security consoles, cameras, keypads, med/repair bots, computers and triggers
+  behave with several players.
+- Weapon mods, ammo selection and the Change Ammo button work for joined players.
+- Nanokeys picked up by anyone open doors and datalink checks for everyone;
+  each key is listed once in the key ring.
+
+Server
+- Server browser query can no longer lock up the server.

@@ -1,0 +1,19 @@
+NOTICE REGARDING DEUS EXE (KENTIE'S LAUNCHER)
+=============================================
+
+HXLauncher is derived from dsgls/DXController's modified fork of Deus Exe
+(Kentie's Launcher) by Marijn Kentie:
+  https://kentie.net/article/dxguide/
+  https://github.com/mkentie/DeusExe
+
+Copyright of the original Deus Exe source code is held by Marijn Kentie
+(@mkentie). The upstream DeusExe repository does not contain an explicit
+open-source license file.
+
+Following dsgls/DXController's notice:
+- No ownership or re-licensing claim is made over Marijn Kentie's original
+  Deus Exe code or over Ion Storm's Deus Ex 1.112fm SDK headers/libraries
+  under HXLauncher/games/DeusEx/.
+- Modifications added by dsgls (DXController) and by this project are
+  licensed under the GNU General Public License v3.0 or later (GPLv3+),
+  or any license the original author chooses.
